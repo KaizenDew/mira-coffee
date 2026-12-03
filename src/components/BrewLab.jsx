@@ -2,16 +2,9 @@ import { useMemo, useState } from 'react'
 import { brewMethods, products, tasteProfiles } from '../data/products'
 import { formatPrice, useCart } from '../context/CartContext'
 
-const profileLabels = [
-  { key: 'acidity', label: 'Asidite' },
-  { key: 'body', label: 'Gövde' },
-  { key: 'sweetness', label: 'Tatlılık' },
-  { key: 'aroma', label: 'Aroma' },
-]
-
 export default function BrewLab({ onSelectProduct }) {
   const [methodId, setMethodId] = useState('v60')
-  const [tasteId, setTasteId] = useState('floral')
+  const [tasteId, setTasteId] = useState('balanced')
   const { add, setOpen } = useCart()
 
   const method = brewMethods.find(m => m.id === methodId) || brewMethods[0]
@@ -33,16 +26,16 @@ export default function BrewLab({ onSelectProduct }) {
   return (
     <section className="section brewlab" id="brewlab">
       <div className="container">
-        <div className="brewlab-shell reveal">
+        <div className="brewlab-shell">
           <div className="brewlab-controls">
-            <span className="kicker light">İnteraktif Eşleştirme · Brew Lab</span>
-            <h2>Damak tadına göre <em>kusursuz çekirdeği</em> bul.</h2>
+            <span className="kicker light">Brew Lab</span>
+            <h2>Damak tadına göre <em>doğru çekirdeği</em> bul.</h2>
             <p className="brewlab-lead">
-              Demleme ekipmanını ve sevdiğin tat karakterini seç; sana en uygun lotu, tat profilini ve barista reçetesini anında çıkaralım.
+              Demleme yöntemini ve sevdiğin karakteri seç; sana uygun lotu ve barista reçetesini anında gösterelim.
             </p>
 
             <div className="lab-group">
-              <span className="lab-label">01 · Nasıl demliyorsun?</span>
+              <span className="lab-label">Demleme Yöntemi</span>
               <div className="lab-pills">
                 {brewMethods.map(m => (
                   <button
@@ -58,7 +51,7 @@ export default function BrewLab({ onSelectProduct }) {
             </div>
 
             <div className="lab-group">
-              <span className="lab-label">02 · Hangi karakteri seversin?</span>
+              <span className="lab-label">Tat Karakteri</span>
               <div className="lab-tastes">
                 {tasteProfiles.map(t => (
                   <button
@@ -78,8 +71,10 @@ export default function BrewLab({ onSelectProduct }) {
           <div className="brewlab-result" key={`${match.id}-${method.id}`}>
             <div className="lab-result-top">
               <div className="lab-photo">
-                <img src={match.image} alt={match.name} />
-                <span className="lab-match-tag">En İyi Eşleşme</span>
+                <img
+                  src={methodId === 'coldbrew' ? '/images/brewlab-cold.jpg' : match.image}
+                  alt={match.name}
+                />
               </div>
               <div className="lab-result-info">
                 <small>{match.origin} · {match.altitude} · {match.roast} Kavrum</small>
@@ -91,22 +86,15 @@ export default function BrewLab({ onSelectProduct }) {
               </div>
             </div>
 
-            <div className="lab-meters">
-              {profileLabels.map(item => (
-                <div key={item.key} className="lab-meter">
-                  <div>
-                    <span>{item.label}</span>
-                    <b>{match.profile[item.key]}/100</b>
-                  </div>
-                  <div className="meter-track">
-                    <i style={{ width: `${match.profile[item.key]}%` }} />
-                  </div>
-                </div>
-              ))}
+            <div className="lab-profile-row">
+              <div><small>Asidite</small><span>{match.profileText.acidity}</span></div>
+              <div><small>Gövde</small><span>{match.profileText.body}</span></div>
+              <div><small>Tatlılık</small><span>{match.profileText.sweetness}</span></div>
+              <div><small>Bitiş</small><span>{match.profileText.finish}</span></div>
             </div>
 
             <div className="lab-recipe">
-              <span className="lab-recipe-title">{method.label} Reçetesi</span>
+              <span className="lab-recipe-title">{method.label} Reçetesi · {method.grind} Öğütme</span>
               <div className="lab-recipe-grid">
                 <div><small>Kahve</small><b>{method.dose}</b></div>
                 <div><small>Su</small><b>{method.water}</b></div>
@@ -116,11 +104,11 @@ export default function BrewLab({ onSelectProduct }) {
             </div>
 
             <div className="lab-actions">
-              <button type="button" className="btn btn-gold grow" onClick={handleQuickAdd}>
-                {method.grind} Öğütme ile Ekle · {formatPrice(match.price)}
+              <button type="button" className="btn btn-cream lab-add-btn" onClick={handleQuickAdd}>
+                Sepete Ekle · {formatPrice(match.price)}
               </button>
               <button type="button" className="btn btn-glass" onClick={() => onSelectProduct(match)}>
-                Detay
+                Detayları Gör
               </button>
             </div>
           </div>

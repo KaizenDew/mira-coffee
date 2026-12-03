@@ -8,7 +8,7 @@ export default function ProductCard({ product, onSelect }) {
     <article className="product-card" onClick={() => onSelect(p)}>
       <div className="product-media">
         {p.badge && <span className="badge">{p.badge}</span>}
-        <img src={p.image} alt={p.name} className="product-photo" loading="lazy" />
+        <img src={p.image} alt={p.name} className="product-photo" />
         <div className="product-hover-bar">
           <span>Detayları İncele</span>
           <span aria-hidden="true">→</span>
