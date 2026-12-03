@@ -109,7 +109,13 @@ button { font-family: inherit; cursor: pointer; }
 .toolbar-right { display: flex; gap: .6rem; flex-wrap: wrap; }
 .search { display: flex; align-items: center; gap: .5rem; background: var(--paper); border: 1px solid var(--line); border-radius: 99px; padding: 0 1rem; color: var(--muted); }
 .search input { border: 0; background: none; outline: none; padding: .7rem 0; font: inherit; font-size: .9rem; width: 190px; color: var(--espresso); }
-.toolbar select { font: inherit; font-size: .9rem; padding: .7rem 1rem; border-radius: 99px; border: 1px solid var(--line); background: var(--paper); color: var(--espresso); outline: none; cursor: pointer; }
+.toolbar select {
+  font: inherit; font-size: .9rem; padding: .7rem 2.4rem .7rem 1.15rem;
+  border-radius: 99px; border: 1px solid var(--line);
+  background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%232b1a12' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;
+  appearance: none; -webkit-appearance: none;
+  color: var(--espresso); outline: none; cursor: pointer;
+}
 
 .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; }
 .product-card { background: var(--paper); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); cursor: pointer; transition: transform .3s, box-shadow .3s; animation: fadeUp .5s both; }
@@ -129,7 +135,7 @@ button { font-family: inherit; cursor: pointer; }
 .notes span { font-size: .72rem; padding: .2rem .55rem; border-radius: 99px; background: var(--cream); color: var(--brown); }
 .product-foot { display: flex; justify-content: space-between; align-items: center; }
 .product-foot strong { font-size: 1.15rem; }
-.add-btn { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--espresso); color: var(--cream); font-size: 1.4rem; line-height: 1; transition: transform .2s, background .2s; }
+.add-btn { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--espresso); color: var(--cream); display: grid; place-items: center; padding: 0; transition: transform .2s, background .2s; }
 .add-btn:hover { background: var(--caramel); transform: rotate(90deg); }
 .empty { text-align: center; padding: 3rem 1rem; display: grid; justify-items: center; gap: .9rem; color: var(--muted); }
 .empty-icon { width: 56px; height: 56px; border-radius: 50%; background: var(--cream); border: 1px solid var(--line); color: var(--espresso); display: grid; place-items: center; }
@@ -140,7 +146,7 @@ button { font-family: inherit; cursor: pointer; }
 @keyframes fade { from { opacity: 0; } }
 .modal { position: relative; background: var(--paper); border-radius: 28px; width: min(900px, 100%); max-height: 92vh; overflow: auto; display: grid; grid-template-columns: 1fr 1.1fr; animation: pop .35s cubic-bezier(.2,.9,.3,1.2); }
 @keyframes pop { from { opacity: 0; transform: scale(.94) translateY(20px); } }
-.close { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--cream); font-size: 1.5rem; line-height: 1; z-index: 2; color: var(--espresso); }
+.close { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--cream); font-size: 1.4rem; line-height: 1; display: grid; place-items: center; padding: 0 0 2px; z-index: 2; color: var(--espresso); }
 .close:hover { background: var(--cream-2); }
 .modal-media { background: var(--cream-2); min-height: 360px; overflow: hidden; }
 .modal-photo { width: 100%; height: 100%; object-fit: cover; display: block; }

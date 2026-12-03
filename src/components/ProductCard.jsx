@@ -27,7 +27,9 @@ export default function ProductCard({ product, onSelect }) {
             onClick={e => { e.stopPropagation(); add(p) }}
             aria-label={`${p.name} sepete ekle`}
           >
-            +
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true">
+              <path d="M8 3v10M3 8h10" />
+            </svg>
           </button>
         </div>
       </div>
