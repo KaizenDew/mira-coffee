@@ -9,17 +9,30 @@ export default function ProductCard({ product, onSelect }) {
       <div className="product-media">
         {p.badge && <span className="badge">{p.badge}</span>}
         <img src={p.image} alt={p.name} className="product-photo" loading="lazy" />
-        <span className="roast-pill">{p.type === 'gear' ? 'Ekipman' : `${p.roast} Kavrum`}</span>
+        <div className="product-hover-bar">
+          <span>Detayları İncele</span>
+          <span aria-hidden="true">→</span>
+        </div>
       </div>
       <div className="product-body">
         <div className="product-meta">
-          <span>{p.origin}</span>
-          <span className="rating">★ {p.rating} <small>({p.reviews})</small></span>
+          <span>{p.origin}{p.altitude && p.altitude !== '—' ? ` · ${p.altitude}` : ''}</span>
+          <span className="rating">★ {p.rating}</span>
         </div>
         <h3>{p.name}</h3>
         <div className="notes">
           {p.notes.map(n => <span key={n}>{n}</span>)}
         </div>
+        {p.roastLevel > 0 && (
+          <div className="roast-meter" aria-label={`Kavrum: ${p.roast}`}>
+            <span>{p.roast}</span>
+            <div className="roast-dots" aria-hidden="true">
+              {[1, 2, 3, 4, 5].map(n => (
+                <i key={n} className={n <= p.roastLevel ? 'on' : ''} />
+              ))}
+            </div>
+          </div>
+        )}
         <div className="product-foot">
           <strong>{formatPrice(p.price)}</strong>
           <button

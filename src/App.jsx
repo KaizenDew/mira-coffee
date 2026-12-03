@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { CartProvider, useCart } from './context/CartContext'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import BrewLab from './components/BrewLab'
 import Features from './components/Features'
 import Shop from './components/Shop'
 import ProductModal from './components/ProductModal'
@@ -81,12 +82,12 @@ function Store() {
 
   return (
     <>
-      <div className="announce">₺750 üzeri siparişlerde ücretsiz kargo · Kod <b>MERHABA15</b> ile ilk siparişe %15 indirim</div>
       <Navbar />
       <main>
-        <Hero />
-        <Features />
+        <Hero onSelectProduct={setSelected} />
+        <BrewLab onSelectProduct={setSelected} />
         <Shop onSelect={setSelected} category={category} onCategoryChange={setCategory} />
+        <Features />
         <Story />
         <Subscribe />
         <Reviews />

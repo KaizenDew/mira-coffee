@@ -3,6 +3,7 @@ import { useCart } from '../context/CartContext'
 import { BagIcon, BrandMark } from './Icons'
 
 const links = [
+  { href: '#brewlab', label: 'Brew Lab' },
   { href: '#shop', label: 'Mağaza' },
   { href: '#story', label: 'Hikayemiz' },
   { href: '#subscribe', label: 'Abonelik' },
@@ -16,7 +17,8 @@ export default function Navbar() {
   const [bump, setBump] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
@@ -29,10 +31,10 @@ export default function Navbar() {
   }, [count])
 
   return (
-    <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+    <header className={`navbar ${scrolled ? 'scrolled' : 'over-hero'}`}>
       <div className="container nav-inner">
         <a href="#top" className="brand">
-          <span className="brand-mark"><BrandMark size={18} /></span> Mira<span className="brand-sub">Coffee Roasters</span>
+          <span className="brand-mark"><BrandMark size={18} /></span> Mira<span className="brand-sub">Roastery</span>
         </a>
         <nav className={`nav-menu ${menu ? 'open' : ''}`}>
           {links.map(l => (
