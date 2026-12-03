@@ -1,13 +1,68 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { categories, products } from '../data/products'
 import ProductCard from './ProductCard'
 import { SearchIcon } from './Icons'
 
-const sorters = {
-  popular: (a, b) => b.reviews - a.reviews,
-  priceAsc: (a, b) => a.price - b.price,
-  priceDesc: (a, b) => b.price - a.price,
-  rating: (a, b) => b.rating - a.rating,
+const sortOptions = [
+  { id: 'popular', label: 'En Popüler', fn: (a, b) => b.reviews - a.reviews },
+  { id: 'rating', label: 'En Yüksek Puan', fn: (a, b) => b.rating - a.rating },
+  { id: 'priceAsc', label: 'Fiyat: Artan', fn: (a, b) => a.price - b.price },
+  { id: 'priceDesc', label: 'Fiyat: Azalan', fn: (a, b) => b.price - a.price },
+]
+
+function SortSelect({ value, onChange }) {
+  const [open, setOpen] = useState(false)
+  const ref = useRef(null)
+  const current = sortOptions.find(o => o.id === value) || sortOptions[0]
+
+  useEffect(() => {
+    if (!open) return
+    const onDocClick = e => { if (ref.current && !ref.current.contains(e.target)) setOpen(false) }
+    const onKey = e => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('mousedown', onDocClick)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onDocClick)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  return (
+    <div className={`sort-select ${open ? 'open' : ''}`} ref={ref}>
+      <button
+        type="button"
+        className="sort-trigger"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        onClick={() => setOpen(o => !o)}
+      >
+        <span>{current.label}</span>
+        <svg className="sort-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+      {open && (
+        <ul className="sort-menu" role="listbox" aria-label="Sıralama seçenekleri">
+          {sortOptions.map(opt => (
+            <li key={opt.id} role="option" aria-selected={opt.id === value}>
+              <button
+                type="button"
+                className={opt.id === value ? 'active' : ''}
+                onClick={() => { onChange(opt.id); setOpen(false) }}
+              >
+                <span>{opt.label}</span>
+                {opt.id === value && (
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                )}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
 }
 
 export default function Shop({ onSelect, category, onCategoryChange }) {
@@ -16,10 +71,11 @@ export default function Shop({ onSelect, category, onCategoryChange }) {
 
   const list = useMemo(() => {
     const q = query.trim().toLocaleLowerCase('tr')
+    const sorter = sortOptions.find(o => o.id === sort)?.fn || sortOptions[0].fn
     return products
       .filter(p => category === 'all' || p.category === category)
       .filter(p => !q || [p.name, p.origin, ...p.notes].join(' ').toLocaleLowerCase('tr').includes(q))
-      .sort(sorters[sort])
+      .sort(sorter)
   }, [category, query, sort])
 
   return (
@@ -41,15 +97,10 @@ export default function Shop({ onSelect, category, onCategoryChange }) {
           </div>
           <div className="toolbar-right">
             <label className="search">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+              <SearchIcon size={16} />
               <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Ara: çikolata, Kenya..." />
             </label>
-            <select value={sort} onChange={e => setSort(e.target.value)} aria-label="Sırala">
-              <option value="popular">En Popüler</option>
-              <option value="rating">En Yüksek Puan</option>
-              <option value="priceAsc">Fiyat: Artan</option>
-              <option value="priceDesc">Fiyat: Azalan</option>
-            </select>
+            <SortSelect value={sort} onChange={setSort} />
           </div>
         </div>
 
